@@ -1,5 +1,5 @@
 // js/services/seed.js — FOURNI
-import { produits } from "../data.js";
+import { produits } from "./data.js";
 import { KEYS, lire, ecrire } from "./storage.js";
 
 const LIBELLES = { informatique: "Informatique", telephonie: "Téléphonie", bureautique: "Bureautique" };
