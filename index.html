@@ -1,41 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GestiShop - Gestion de boutique</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestiShop — Tous les écrans</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+<main class="conteneur">
 
-    <header class="nav">
+<!-- ===== Barres de navigation (personne 2) ===== -->
+<h2 style="margin-top:40px">Barres de navigation (personne 2)</h2>
+<header class="nav"><span class="nav__logo">Gesti<strong>Shop</strong></span><nav><a class=nav__lien href=#>Produits</a><a class=nav__lien href=#>Catégories</a></nav><div class="nav__compte"><a class="btn btn--ghost" href="#">Se connecter</a><a class="btn btn--primary" href="#">Créer un compte</a></div></header>
+<header class="nav"><span class="nav__logo">Gesti<strong>Shop</strong></span><nav><a class=nav__lien href=#>Produits</a><a class=nav__lien href=#>Catégories</a></nav><div class="nav__compte"><span class="avatar">AD</span><span class="nav__identite">Awa Diallo<small>Utilisateur</small></span><button class="btn btn--ghost">Déconnexion</button></div></header>
+<header class="nav"><span class="nav__logo">Gesti<strong>Shop</strong></span><nav><a class=nav__lien href=#>Produits</a><a class=nav__lien href=#>Catégories</a><a class=nav__lien href=#>Utilisateurs</a></nav><div class="nav__compte"><span class="avatar">AG</span><span class="nav__identite">Admin GestiShop<small>Administrateur</small></span><button class="btn btn--ghost">Déconnexion</button></div></header>
 
-        <a href="#/produits" class="nav__logo">
-            Gesti<strong>Shop</strong>
-        </a>
+<!-- ===== M1 — Catalogue visiteur (personne 3) ===== -->
+<h2 style="margin-top:40px">M1 — Catalogue visiteur (personne 3)</h2>
+<div class="bandeau">Vous consultez le catalogue en lecture seule. Connectez-vous pour le modifier.</div>
+<div class="entete"><div><h1>Catalogue produits</h1><p class="aide">10 produits · 3 catégories</p></div></div>
+  <div class="filtres">
+    <input type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+    <select aria-label="Filtrer par catégorie"><option>Toutes les catégories</option><option>Informatique</option><option>Téléphonie</option><option>Bureautique</option></select>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Produit</th><th>Catégorie</th><th class="num">Prix (FCFA)</th><th class="num">Stock</th><th class="num">Note</th></tr></thead>
+    <tbody>
+      <tr><td>Ordinateur portable HP</td><td><span class="badge badge--informatique">Informatique</span></td><td class="num">450 000</td><td class="num">8</td><td class="num">★ 4.5</td></tr>
+      <tr><td>Clé USB 64 Go</td><td><span class="badge badge--informatique">Informatique</span></td><td class="num">6 000</td><td class="num"><span class="badge badge--danger">Rupture</span></td><td class="num">★ 3.9</td></tr>
+      <tr><td>Chargeur rapide 25W</td><td><span class="badge badge--telephonie">Téléphonie</span></td><td class="num">9 000</td><td class="num"><span class="badge badge--faible">3 · faible</span></td><td class="num">★ 4.2</td></tr>
+      <tr><td>Imprimante Canon</td><td><span class="badge badge--bureautique">Bureautique</span></td><td class="num">85 000</td><td class="num">5</td><td class="num">★ 3.8</td></tr>
+    </tbody>
+  </table></div>
 
-        <nav id="nav-liens" aria-label="Navigation principale">
-        </nav>
+<!-- ===== M2 — Inscription (personne 2) ===== -->
+<h2 style="margin-top:40px">M2 — Inscription (personne 2)</h2>
+<section class="carte carte--centree">
+    <h1>Créer un compte</h1>
+    <form>
+      <div class="grille-2">
+      <div class="champ">
+        <label for="m2-prenom">Prénom *</label>
+        <input id="m2-prenom" name="prenom" type="text">
+        <p data-erreur="prenom"></p>
+      </div>
+      <div class="champ">
+        <label for="m2-nom">Nom *</label>
+        <input id="m2-nom" name="nom" type="text">
+        <p data-erreur="nom"></p>
+      </div>
+      </div>
+      <div class="champ">
+        <label for="m2-email">Adresse email *</label>
+        <input id="m2-email" name="email" type="email">
+        <p data-erreur="email"></p>
+      </div>
+      <div class="champ">
+        <label for="m2-motDePasse">Mot de passe *</label>
+        <input id="m2-motDePasse" name="motDePasse" type="password">
+        <p class="aide">8 caractères minimum, dont 1 majuscule et 1 chiffre.</p>
+        <p data-erreur="motDePasse"></p>
+      </div>
+      <div class="champ">
+        <label for="m2-confirmation">Confirmer le mot de passe *</label>
+        <input id="m2-confirmation" name="confirmation" type="password">
+        <p data-erreur="confirmation"></p>
+      </div>
+      <button type="button" class="btn btn--primary btn--bloc">Créer mon compte</button>
+    </form>
+    <p>Déjà inscrit ? <a href="#">Se connecter</a></p>
+</section>
 
-        <div id="nav-compte" class="nav__compte">
-        </div>
+<!-- ===== M3 — Connexion (personne 2) ===== -->
+<h2 style="margin-top:40px">M3 — Connexion (personne 2)</h2>
+<section class="carte carte--centree">
+    <h1>Connexion</h1>
+    <form>
+      <p data-erreur="global">Email ou mot de passe incorrect.</p>
+      <div class="champ">
+        <label for="m3-email">Adresse email</label>
+        <input id="m3-email" name="email" type="email">
+        <p data-erreur="email"></p>
+      </div>
+      <div class="champ">
+        <label for="m3-motDePasse">Mot de passe</label>
+        <input id="m3-motDePasse" name="motDePasse" type="password">
+        <p data-erreur="motDePasse"></p>
+      </div>
+      <button type="button" class="btn btn--primary btn--bloc">Se connecter</button>
+    </form>
+    <p>Pas encore de compte ? <a href="#">Créer un compte</a></p>
+</section>
 
-    </header>
+<!-- ===== M4 — Produits connecté (personne 3) ===== -->
+<h2 style="margin-top:40px">M4 — Produits connecté (personne 3)</h2>
+<div class="entete"><div><h1>Produits</h1><p class="aide">10 produits · 3 catégories</p></div><button class="btn btn--primary">+ Nouveau produit</button></div>
+  <div class="filtres">
+    <input type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+    <select aria-label="Filtrer par catégorie"><option>Toutes les catégories</option><option>Informatique</option><option>Téléphonie</option><option>Bureautique</option></select>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Produit</th><th>Catégorie</th><th class="num">Prix (FCFA)</th><th class="num">Stock</th><th class="num">Note</th><th class="actions">Actions</th></tr></thead>
+    <tbody>
+      <tr><td>Ordinateur portable HP</td><td><span class="badge badge--informatique">Informatique</span></td><td class="num">450 000</td><td class="num">8</td><td class="num">★ 4.5</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+      <tr><td>Clé USB 64 Go</td><td><span class="badge badge--informatique">Informatique</span></td><td class="num">6 000</td><td class="num"><span class="badge badge--danger">Rupture</span></td><td class="num">★ 3.9</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+      <tr><td>Chargeur rapide 25W</td><td><span class="badge badge--telephonie">Téléphonie</span></td><td class="num">9 000</td><td class="num"><span class="badge badge--faible">3 · faible</span></td><td class="num">★ 4.2</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+      <tr><td>Imprimante Canon</td><td><span class="badge badge--bureautique">Bureautique</span></td><td class="num">85 000</td><td class="num">5</td><td class="num">★ 3.8</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+    </tbody>
+  </table></div>
 
-    <main id="app" class="conteneur">
-    </main>
-
-    <div id="toasts" class="toasts" aria-live="polite">
+<!-- ===== M5 — Formulaire produit (personne 3) ===== -->
+<h2 style="margin-top:40px">M5 — Formulaire produit (personne 3)</h2>
+<dialog class="modale" open style="position:static">
+  <div class="modale__entete"><h2>Nouveau produit</h2><button class="btn-icone" aria-label="Fermer">×</button></div>
+  <form>
+    <div class="modale__corps">
+      <input type="hidden" name="id">
+      <div class="champ">
+        <label for="m5-nom">Nom du produit *</label>
+        <input id="m5-nom" name="nom" type="text">
+        <p data-erreur="nom"></p>
+      </div>
+      <div class="champ"><label for="m5-categorie">Catégorie *</label><select id="m5-categorie" name="categorie"><option>Informatique</option></select><p data-erreur="categorie"></p></div>
+      <div class="grille-3">
+      <div class="champ">
+        <label for="m5-prix">Prix (FCFA) *</label>
+        <input id="m5-prix" name="prix" type="number">
+        <p data-erreur="prix"></p>
+      </div>
+      <div class="champ">
+        <label for="m5-stock">Stock *</label>
+        <input id="m5-stock" name="stock" type="number">
+        <p data-erreur="stock"></p>
+      </div>
+      <div class="champ">
+        <label for="m5-note">Note (0–5)</label>
+        <input id="m5-note" name="note" type="number">
+        <p data-erreur="note"></p>
+      </div>
+      </div>
     </div>
+    <div class="modale__pied"><button type="button" class="btn btn--ghost">Annuler</button><button type="button" class="btn btn--primary">Enregistrer</button></div>
+  </form>
+</dialog>
 
-    <dialog id="modale" class="modale">
-    </dialog>
+<!-- ===== M6 — Aucune catégorie (personne 3) ===== -->
+<h2 style="margin-top:40px">M6 — Aucune catégorie (personne 3)</h2>
+<div class="entete"><h1>Produits</h1><button class="btn btn--primary" disabled title="Créez d'abord une catégorie">+ Nouveau produit</button></div>
+<div class="bandeau bandeau--alerte">Un produit doit appartenir à une catégorie. Aucune catégorie n'existe.</div>
+<div class="vide"><h2>Aucune catégorie disponible</h2><p>Commencez par créer au moins une catégorie.</p><a class="btn btn--primary" href="#">+ Créer une catégorie</a></div>
 
-    <script type="module" src="js/main.js"></script>
+<!-- ===== M7 — Catégories (personne 3) ===== -->
+<h2 style="margin-top:40px">M7 — Catégories (personne 3)</h2>
+<h1>Catégories</h1>
+<div class="disposition">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Libellé</th><th>Code</th><th class="num">Produits</th><th class="actions">Actions</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge badge--informatique">Informatique</span></td><td><code>informatique</code></td><td class="num">4</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+      <tr><td><span class="badge badge--telephonie">Téléphonie</span></td><td><code>telephonie</code></td><td class="num">3</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+      <tr><td><span class="badge badge--bureautique">Bureautique</span></td><td><code>bureautique</code></td><td class="num">3</td><td class="actions"><button class="btn-icone" data-action="modifier" data-id="1">Modifier</button> <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="1">Supprimer</button></td></tr>
+    </tbody>
+  </table></div>
+  <form class="carte">
+    <h2>Nouvelle catégorie</h2>
+      <div class="champ">
+        <label for="m7-libelle">Libellé *</label>
+        <input id="m7-libelle" name="libelle" type="text">
+        <p class="aide">Code : <code>accessoires</code></p>
+        <p data-erreur="libelle"></p>
+      </div>
+      <div class="champ"><label for="m7-description">Description</label><textarea id="m7-description" name="description"></textarea></div>
+    <button type="button" class="btn btn--primary btn--bloc">Ajouter</button>
+  </form>
+</div>
 
+<!-- ===== M8 — Utilisateurs (personne 2) ===== -->
+<h2 style="margin-top:40px">M8 — Utilisateurs (personne 2)</h2>
+<h1>Utilisateurs</h1>
+<div class="disposition">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Créé le</th></tr></thead>
+    <tbody>
+      <tr><td>Admin GestiShop</td><td>admin@gestishop.sn</td><td><span class="badge badge--admin">admin</span></td><td>01/12/2026</td></tr>
+      <tr><td>Awa Diallo</td><td>awa.diallo@group.sn</td><td><span class="badge">user</span></td><td>07/12/2026</td></tr>
+    </tbody>
+  </table></div>
+  <form class="carte">
+    <h2>Nouveau compte</h2>
+      <div class="champ">
+        <label for="m8-prenom">Prénom *</label>
+        <input id="m8-prenom" name="prenom" type="text">
+        <p data-erreur="prenom"></p>
+      </div>
+      <div class="champ">
+        <label for="m8-nom">Nom *</label>
+        <input id="m8-nom" name="nom" type="text">
+        <p data-erreur="nom"></p>
+      </div>
+      <div class="champ">
+        <label for="m8-email">Email *</label>
+        <input id="m8-email" name="email" type="email">
+        <p data-erreur="email"></p>
+      </div>
+      <div class="champ">
+        <label for="m8-motDePasse">Mot de passe provisoire *</label>
+        <input id="m8-motDePasse" name="motDePasse" type="password">
+        <p data-erreur="motDePasse"></p>
+      </div>
+      <div class="champ"><label for="m8-role">Rôle *</label><select id="m8-role" name="role"><option value="user">Utilisateur</option><option value="admin">Administrateur</option></select></div>
+    <button type="button" class="btn btn--primary btn--bloc">Créer le compte</button>
+  </form>
+</div>
+
+<!-- ===== Confirmation de suppression et toast ===== -->
+<h2 style="margin-top:40px">Confirmation de suppression et toast</h2>
+<dialog class="modale" open style="position:static">
+  <div class="modale__corps"><h2>Supprimer « Clé USB 64 Go » ?</h2><p>Cette action est définitive.</p></div>
+  <div class="modale__pied"><button class="btn btn--ghost">Annuler</button><button class="btn btn--danger">Supprimer</button></div>
+</dialog>
+<p class="toast">Produit « Clé USB 64 Go » modifié.</p>
+</main>
 </body>
-
 </html>
