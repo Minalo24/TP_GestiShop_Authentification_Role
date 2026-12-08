@@ -1,3 +1,4 @@
+
 const REGLE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REGLE_MDP = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
 
@@ -70,4 +71,4 @@ export const validerProduit = ({
     }
 
     return erreurs;
-};
+}

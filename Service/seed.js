@@ -39,4 +39,4 @@ export const initialiserDonnees = () => {
             creeLe: new Date().toISOString()
         }]);
     }
-};
+}
