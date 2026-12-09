@@ -71,7 +71,30 @@ export function afficherProduits(app, session) {
                             <td>${produit.nom}</td>
                             <td>${categorie ? categorie.libelle : produit.categorie}</td>
                             <td>${produit.prix.toLocaleString("fr-FR")} FCFA</td>
-                            <td>${produit.stock}</td>
+                            <td>
+                            ${
+                                produit.stock === 0
+                                    ? `
+                                        <span class="stock stock--rupture"
+                                            title="Attention : ce produit est actuellement indisponible.">
+                                            0 — Rupture de stock
+                                        </span>
+                                    `
+                                    : produit.stock <= 3
+                                        ? `
+                                            <span class="stock stock--faible"
+                                                title="Attention : le stock est presque épuisé.">
+                                                ${produit.stock} — Stock faible
+                                            </span>
+                                        `
+                                        : `
+                                            <span class="stock stock--disponible"
+                                                title="Produit disponible en stock.">
+                                                ${produit.stock} — Disponible
+                                            </span>
+                                        `
+                            }
+                        </td>
 
                             ${autorise ? `
                                 <td>

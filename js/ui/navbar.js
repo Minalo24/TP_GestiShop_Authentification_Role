@@ -1,22 +1,17 @@
-// Personne 2 : barre de navigation selon le rôle
+// Barre de navigation selon le rôle
+import { escapeHtml, toast } from "../utils/helpers.js";
+import { deconnecter, supprimerMonCompte } from "../services/auth.js";
 
-import { escapeHtml } from "../utils/helpers.js";
-import { deconnecter } from "../services/auth.js";
-
-// Liens accessibles selon le rôle
 const LIENS = [
     { href: "#/produits", label: "Produits", roles: ["visiteur", "user", "admin"] },
     { href: "#/categories", label: "Catégories", roles: ["visiteur", "user", "admin"] },
     { href: "#/utilisateurs", label: "Utilisateurs", roles: ["admin"] },
 ];
 
-// Afficher la barre de navigation
 export const renderNavbar = (session) => {
-
     const role = session?.role ?? "visiteur";
     const courant = location.hash || "#/produits";
 
-    // Afficher les liens autorisés
     document.querySelector("#nav-liens").innerHTML = LIENS
         .filter(({ roles }) => roles.includes(role))
         .map(({ href, label }) =>
@@ -24,7 +19,6 @@ export const renderNavbar = (session) => {
         )
         .join("");
 
-    // Afficher le compte utilisateur ou les boutons de connexion
     document.querySelector("#nav-compte").innerHTML = session
         ? `
             <span class="avatar">
@@ -36,6 +30,10 @@ export const renderNavbar = (session) => {
                 <small>${role === "admin" ? "Administrateur" : "Utilisateur"}</small>
             </span>
 
+            <button class="btn btn--ghost" id="btn-mon-compte">
+                Supprimer mon compte
+            </button>
+
             <button class="btn btn--ghost" id="btn-deconnexion">
                 Déconnexion
             </button>
@@ -45,20 +43,32 @@ export const renderNavbar = (session) => {
             <a class="btn btn--primary" href="#/inscription">Créer un compte</a>
         `;
 
-    // Gérer le clic sur le bouton de déconnexion
-    const boutonDeconnexion = document.querySelector("#btn-deconnexion");
+    // Déconnexion
+    document.querySelector("#btn-deconnexion")?.addEventListener("click", () => {
+        deconnecter();
+        location.hash = "#/connexion";
+        renderNavbar(null);
+    });
 
-    if (boutonDeconnexion) {
-        boutonDeconnexion.addEventListener("click", () => {
+    // Suppression du compte personnel
+    document.querySelector("#btn-mon-compte")?.addEventListener("click", () => {
+        const confirmation = confirm(
+            "Attention ! Cette action supprimera définitivement votre compte. Voulez-vous continuer ?"
+        );
 
-            // Supprimer la session
-            deconnecter();
+        if (!confirmation) return;
 
-            // Revenir à la page des produits
-            location.hash = "#/produits";
+        const motDePasse = prompt("Entrez votre mot de passe pour confirmer :");
 
-            // Actualiser immédiatement la navigation
+        if (motDePasse === null) return;
+
+        try {
+            supprimerMonCompte(motDePasse);
+            toast("Votre compte a été supprimé.");
+            location.hash = "#/connexion";
             renderNavbar(null);
-        });
-    }
+        } catch (erreur) {
+            alert(erreur.message);
+        }
+    });
 };
