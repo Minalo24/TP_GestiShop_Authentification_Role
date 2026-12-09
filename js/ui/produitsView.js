@@ -41,7 +41,7 @@ export function afficherProduits(app, session) {
                 <input name="stock" type="number"
                     placeholder="Stock" min="0" required>
 
-                <button type="submit">Ajouter le produit</button>
+                <button class="btnajouter" type="submit">Ajouter le produit</button>
 
             </form>
         ` : "<p>Connectez-vous pour gérer les produits.</p>"}
