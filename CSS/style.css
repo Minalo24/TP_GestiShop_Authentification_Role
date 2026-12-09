@@ -111,6 +111,8 @@ a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  text-decoration: none;
+
   gap: 8px;
 }
 
@@ -141,8 +143,14 @@ a {
   flex-wrap: wrap;
   gap: 10px;
   margin-left: auto;
-}
 
+}
+.btn.btn--ghost {
+  text-decoration: none;
+}
+.btn.btn--primary {
+  text-decoration: none;
+}
 .nav__identite {
   color: var(--fond-clair);
   font-weight: 600;
